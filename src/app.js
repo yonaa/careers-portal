@@ -542,7 +542,7 @@ const inviteDlg = c => { const opts = openJobs().filter(j => !S.apps.some(a => a
 /* ---------- shell ---------- */
 const NAV = { cand: [['careers', 'Jobs'], ['mine', 'My applications'], ['status', 'Check status']], rec: [['dash', 'Dashboard'], ['jobs', 'Jobs'], ['pipe', 'Pipeline'], ['apps', 'Candidates'], ['pool', 'Talent pool']] };
 const ASL = () => [['new', t('New applicant (you)'), C('me') ? t('Applied') : t('Not applied yet')], ['c1', C('c1').name, t('Being reviewed')], ['c2', C('c2').name, t('Pick an interview time')], ['c3', C('c3').name, t('Interview booked')], ['c4', C('c4').name, t('Offer waiting')]];
-const shell = () => {
+const shell = () => { densSide = S.role; applyDens();
   const r = S.role, cur = route().split('-')[0], as = ASL().find(a => a[0] === S.as) || ASL()[0];
   const curK = { job: 'careers', apply: 'careers', onboard: 'mine', jobedit: 'jobs', app: 'apps' }[cur] || cur;
   const nn = S.apps.filter(a => a.stage === 'applied').length;
@@ -554,7 +554,7 @@ const shell = () => {
   <span class="dsk">${roleSg}</span><span class="dsk">${langSg}</span>
   <div class="ddw"><button class="ghost" data-pop="more" aria-label="${t('Settings')}" aria-haspopup="true" aria-expanded="${pop === 'more'}">${I.more}</button>${pop === 'more' ? `<div class="pop" role="menu">
     <div class="mob"><div class="over" style="padding:6px 12px">${t('View')}</div><div style="padding:4px 8px">${roleSg}</div><div class="over" style="padding:6px 12px">${t('Language')}</div><div style="padding:4px 8px">${langSg}</div></div>
-    <div class="over" style="padding:6px 12px">${t('Theme')}</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${t(l)}</button>`).join('')}<hr style="border:0;height:1px;background:var(--line2)"><button role="menuitem" id="reset">${t('Reset demo data')}</button></div>` : ''}</div>`;
+    ${densMenu()}<div class="over" style="padding:6px 12px">${t('Theme')}</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${t(l)}</button>`).join('')}<hr style="border:0;height:1px;background:var(--line2)"><button role="menuitem" id="reset">${t('Reset demo data')}</button></div>` : ''}</div>`;
 };
 const route = () => location.hash.slice(1) || (S.role === 'cand' ? 'careers' : 'dash');
 const render = () => {
