@@ -1,5 +1,5 @@
 // jsdom smoke test: node smoke.js  (jsdom from the TB project's node_modules)
-const { JSDOM } = require('/Users/y444t0f6lp/Claude/Dari Scratchpad/timeblocking-test/node_modules/jsdom');
+const { JSDOM } = require(process.env.JSDOM_PATH || 'jsdom');
 const html = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
 let pass = 0, fail = 0;
 const ok = (c, m) => { c ? pass++ : (fail++, console.log('FAIL', m)); };
