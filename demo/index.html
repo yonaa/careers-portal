@@ -81,6 +81,8 @@ p{margin:0}
 #nav .n{font:500 12px 'Libre Franklin',sans-serif;margin-left:6px;padding:0 6px;border-radius:20px;background:var(--nsoft);color:var(--text)}
 .sp{flex:1}
 #view{max-width:1240px;margin:0 auto;padding:25px 25px 60px;display:flex;flex-direction:column;gap:20px}
+/* small laptop: keep the header on one row */
+@media(min-width:1101px) and (max-width:1360px){#top{gap:6px;padding-inline:15px}#top .logo small{display:none}#nav{gap:0}#nav a{padding:0 9px}}
 @media(max-width:700px){#top{padding:10px 15px}#view{padding:15px 15px 60px}}
 .title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .title h1{font-size:32px;line-height:1.1;font-weight:800}
@@ -1141,8 +1143,8 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target;
   if (f.id === 'wzf') { const d = S.draft, E = validate(d); d.tried[d.step] = 1;
-    if (d.step < 3) { if (!Object.keys(E[d.step]).length) d.step++; save(); safe(); scrollTo(0, 0); return; }
-    STEPS.forEach((_, i) => d.tried[i] = 1); if (E.some(x => Object.keys(x).length)) { save(); safe(); return; } submitApp(); }
+    if (d.step < 3) { const ok = !Object.keys(E[d.step]).length; if (ok) d.step++; save(); safe(); scrollTo(0, 0); if (!ok) $('.field.err input, .field.err select, .field.err textarea')?.focus(); return; }
+    STEPS.forEach((_, i) => d.tried[i] = 1); const bad = E.findIndex(x => Object.keys(x).length); if (bad >= 0) { d.step = bad; save(); safe(); scrollTo(0, 0); $('.field.err input, .field.err select, .field.err textarea')?.focus(); return; } submitApp(); }
   if (f.id === 'stf') { S.tq = { no: $('#f-t_no').value, mail: $('#f-t_mail').value, done: 1 }; safe(); }
   if (f.id === 'onf') { const a = A(route().slice(8)), x = onbDraft(a); x.tried = true; if (Object.keys(valOnb(x)).length) { save(); safe(); $('.field.err input, .field.err select')?.focus(); return; }
     a.onb = { ...x, done: iso(TODAY) }; delete S.onbD[a.id]; save(); toast(t('Joining details sent. HR will be in touch.')); go('mine'); }

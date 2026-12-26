@@ -604,8 +604,8 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target;
   if (f.id === 'wzf') { const d = S.draft, E = validate(d); d.tried[d.step] = 1;
-    if (d.step < 3) { if (!Object.keys(E[d.step]).length) d.step++; save(); safe(); scrollTo(0, 0); return; }
-    STEPS.forEach((_, i) => d.tried[i] = 1); if (E.some(x => Object.keys(x).length)) { save(); safe(); return; } submitApp(); }
+    if (d.step < 3) { const ok = !Object.keys(E[d.step]).length; if (ok) d.step++; save(); safe(); scrollTo(0, 0); if (!ok) $('.field.err input, .field.err select, .field.err textarea')?.focus(); return; }
+    STEPS.forEach((_, i) => d.tried[i] = 1); const bad = E.findIndex(x => Object.keys(x).length); if (bad >= 0) { d.step = bad; save(); safe(); scrollTo(0, 0); $('.field.err input, .field.err select, .field.err textarea')?.focus(); return; } submitApp(); }
   if (f.id === 'stf') { S.tq = { no: $('#f-t_no').value, mail: $('#f-t_mail').value, done: 1 }; safe(); }
   if (f.id === 'onf') { const a = A(route().slice(8)), x = onbDraft(a); x.tried = true; if (Object.keys(valOnb(x)).length) { save(); safe(); $('.field.err input, .field.err select')?.focus(); return; }
     a.onb = { ...x, done: iso(TODAY) }; delete S.onbD[a.id]; save(); toast(t('Joining details sent. HR will be in touch.')); go('mine'); }
